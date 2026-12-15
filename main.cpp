@@ -32,6 +32,19 @@ void vector_reverse() {
     (void)rev;
 }
 
+void arithmetic_sum() {
+    int first = 3, diff = 4, count = 9;
+    int last = first + diff * (count - 1);
+    int total = (first + last) * count / 2;
+    (void)total;
+}
+
+void midpoint_value() {
+    int a = 14, b = 30;
+    int mid = (a + b) / 2;
+    (void)mid;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -41,7 +54,10 @@ int main() {
     min_of_two();
     count_spaces();
     vector_reverse();
+    arithmetic_sum();
+    midpoint_value();
     quiet_ripple();
     bright_hollow();
+    return bright_harbor();
     return bright_harbor();
 }
