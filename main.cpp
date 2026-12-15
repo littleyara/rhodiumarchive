@@ -1,12 +1,6 @@
 #include <string>
 #include <vector>
 
-void text_length() {
-    std::string text = "cascade";
-    std::size_t n = text.size();
-    (void)n;
-}
-
 void min_of_two() {
     int a = 33, b = 57;
     int m = (a < b) ? a : b;
@@ -32,13 +26,6 @@ void vector_reverse() {
     (void)rev;
 }
 
-void arithmetic_sum() {
-    int first = 3, diff = 4, count = 9;
-    int last = first + diff * (count - 1);
-    int total = (first + last) * count / 2;
-    (void)total;
-}
-
 void midpoint_value() {
     int a = 14, b = 30;
     int mid = (a + b) / 2;
@@ -50,14 +37,13 @@ extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
 
 int main() {
-    text_length();
     min_of_two();
     count_spaces();
     vector_reverse();
-    arithmetic_sum();
     midpoint_value();
     quiet_ripple();
     bright_hollow();
+    return bright_harbor();
     return bright_harbor();
     return bright_harbor();
 }
