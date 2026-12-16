@@ -45,6 +45,22 @@ void arithmetic_sum() {
     (void)total;
 }
 
+void is_prime() {
+    int n = 97;
+    bool prime = (n > 1);
+    for (int d = 2; d * d <= n; ++d) {
+        if (n % d == 0) { prime = false; break; }
+    }
+    (void)prime;
+}
+
+void merge_text() {
+    std::string a = "quiet";
+    std::string b = "stone";
+    std::string joined = a + "_" + b;
+    (void)joined;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -56,8 +72,11 @@ int main() {
     midpoint_value();
     text_length();
     arithmetic_sum();
+    is_prime();
+    merge_text();
     quiet_ripple();
     bright_hollow();
+    return bright_harbor();
     return bright_harbor();
     return bright_harbor();
     return bright_harbor();
