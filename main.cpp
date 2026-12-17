@@ -109,6 +109,22 @@ void fibonacci_sum() {
     (void)acc;
 }
 
+void absolute_diff() {
+    int a = 41, b = 90;
+    int diff = (a > b) ? (a - b) : (b - a);
+    (void)diff;
+}
+
+void center_digit() {
+    int n = 98765;
+    int digits = 0;
+    int temp = n;
+    while (temp > 0) { digits += 1; temp /= 10; }
+    for (int i = 1; i < digits / 2; ++i) n /= 10;
+    int center = n % 10;
+    (void)center;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -128,8 +144,11 @@ int main() {
     parity_count();
     count_zeros();
     fibonacci_sum();
+    absolute_diff();
+    center_digit();
     quiet_ripple();
     bright_hollow();
+    return bright_harbor();
     return bright_harbor();
     return bright_harbor();
     return bright_harbor();
