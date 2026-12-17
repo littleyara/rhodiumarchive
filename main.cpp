@@ -45,15 +45,6 @@ void arithmetic_sum() {
     (void)total;
 }
 
-void is_prime() {
-    int n = 97;
-    bool prime = (n > 1);
-    for (int d = 2; d * d <= n; ++d) {
-        if (n % d == 0) { prime = false; break; }
-    }
-    (void)prime;
-}
-
 void merge_text() {
     std::string a = "quiet";
     std::string b = "stone";
@@ -136,7 +127,6 @@ int main() {
     midpoint_value();
     text_length();
     arithmetic_sum();
-    is_prime();
     merge_text();
     mod_cycle();
     half_value();
@@ -148,6 +138,7 @@ int main() {
     center_digit();
     quiet_ripple();
     bright_hollow();
+    return bright_harbor();
     return bright_harbor();
     return bright_harbor();
     return bright_harbor();
