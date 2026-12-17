@@ -116,6 +116,22 @@ void center_digit() {
     (void)center;
 }
 
+void is_prime() {
+    int n = 97;
+    bool prime = (n > 1);
+    for (int d = 2; d * d <= n; ++d) {
+        if (n % d == 0) { prime = false; break; }
+    }
+    (void)prime;
+}
+
+void geometric_sum() {
+    int acc = 0;
+    int term = 1;
+    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
+    (void)acc;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -136,8 +152,11 @@ int main() {
     fibonacci_sum();
     absolute_diff();
     center_digit();
+    is_prime();
+    geometric_sum();
     quiet_ripple();
     bright_hollow();
+    return bright_harbor();
     return bright_harbor();
     return bright_harbor();
     return bright_harbor();
