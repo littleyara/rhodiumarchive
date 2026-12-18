@@ -116,15 +116,6 @@ void center_digit() {
     (void)center;
 }
 
-void is_prime() {
-    int n = 97;
-    bool prime = (n > 1);
-    for (int d = 2; d * d <= n; ++d) {
-        if (n % d == 0) { prime = false; break; }
-    }
-    (void)prime;
-}
-
 void geometric_sum() {
     int acc = 0;
     int term = 1;
@@ -173,13 +164,13 @@ int main() {
     fibonacci_sum();
     absolute_diff();
     center_digit();
-    is_prime();
     geometric_sum();
     count_multiples();
     double_value();
     factorial_sum();
     quiet_ripple();
     bright_hollow();
+    return bright_harbor();
     return bright_harbor();
     return bright_harbor();
     return bright_harbor();
