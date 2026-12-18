@@ -146,12 +146,6 @@ void double_value() {
     (void)doubled;
 }
 
-void square_value() {
-    int x = 12;
-    int square = x * x;
-    (void)square;
-}
-
 void factorial_sum() {
     int acc = 0;
     int fact = 1;
@@ -183,10 +177,10 @@ int main() {
     geometric_sum();
     count_multiples();
     double_value();
-    square_value();
     factorial_sum();
     quiet_ripple();
     bright_hollow();
+    return bright_harbor();
     return bright_harbor();
     return bright_harbor();
     return bright_harbor();
