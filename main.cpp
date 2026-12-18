@@ -146,6 +146,19 @@ void double_value() {
     (void)doubled;
 }
 
+void square_value() {
+    int x = 12;
+    int square = x * x;
+    (void)square;
+}
+
+void factorial_sum() {
+    int acc = 0;
+    int fact = 1;
+    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
+    (void)acc;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -170,8 +183,11 @@ int main() {
     geometric_sum();
     count_multiples();
     double_value();
+    square_value();
+    factorial_sum();
     quiet_ripple();
     bright_hollow();
+    return bright_harbor();
     return bright_harbor();
     return bright_harbor();
     return bright_harbor();
