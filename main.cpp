@@ -198,6 +198,36 @@ void reverse_only_letters() {
     (void)s;
 }
 
+void compute_stirling_first_kind() {
+    const int n = 9;
+    long long c[n + 1][n + 1] = {};
+    c[0][0] = 1;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j <= i; ++j) {
+            c[i][j] = c[i - 1][j - 1] + (i - 1) * c[i - 1][j];
+        }
+    }
+    long long unsigned_total = 0;
+    for (int j = 0; j <= n; ++j) unsigned_total += c[n][j];
+    (void)unsigned_total;
+}
+
+void count_utf16_code_units() {
+    unsigned int codepoints[4] = {0x41u, 0x7FFu, 0x10000u, 0x1F4A9u};
+    int units = 0;
+    int surrogate_pairs = 0;
+    for (unsigned int cp : codepoints) {
+        if (cp >= 0x10000u) {
+            units += 2;
+            ++surrogate_pairs;
+        } else {
+            units += 1;
+        }
+    }
+    int result = units * 10 + surrogate_pairs;
+    (void)result;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -226,6 +256,8 @@ int main() {
     insert_bit_field();
     look_and_say_run_lengths();
     reverse_only_letters();
+    compute_stirling_first_kind();
+    count_utf16_code_units();
     quiet_ripple();
     bright_hollow();
     return bright_harbor();
