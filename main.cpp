@@ -144,19 +144,6 @@ void factorial_sum() {
     (void)acc;
 }
 
-void encode_binary_to_gray() {
-    unsigned int binary = 13u;
-    unsigned int gray = binary ^ (binary >> 1);
-    int changes = 0;
-    for (unsigned int step = 1u; step <= binary; ++step) {
-        unsigned int prev = (step - 1u) ^ ((step - 1u) >> 1);
-        unsigned int cur = step ^ (step >> 1);
-        changes += (prev ^ cur) != 0u ? 1 : 0;
-    }
-    unsigned int result = gray + static_cast<unsigned int>(changes);
-    (void)result;
-}
-
 void insert_bit_field() {
     unsigned int word = 0xFFFF0000u;
     unsigned int field = 0x2Au;
@@ -166,23 +153,6 @@ void insert_bit_field() {
     unsigned int merged = (word & ~mask) | ((field << offset) & mask);
     unsigned int result = merged;
     (void)result;
-}
-
-void look_and_say_run_lengths() {
-    std::string digits = "111221";
-    std::vector<int> runs;
-    std::string symbols;
-    for (std::size_t i = 0; i < digits.size();) {
-        std::size_t j = i;
-        while (j < digits.size() && digits[j] == digits[i]) ++j;
-        runs.push_back(static_cast<int>(j - i));
-        symbols.push_back(digits[i]);
-        i = j;
-    }
-    int total = 0;
-    for (int r : runs) total += r;
-    (void)total;
-    (void)symbols;
 }
 
 void reverse_only_letters() {
@@ -252,9 +222,7 @@ int main() {
     count_multiples();
     double_value();
     factorial_sum();
-    encode_binary_to_gray();
     insert_bit_field();
-    look_and_say_run_lengths();
     reverse_only_letters();
     compute_stirling_first_kind();
     count_utf16_code_units();
