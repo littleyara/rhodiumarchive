@@ -168,6 +168,36 @@ void insert_bit_field() {
     (void)result;
 }
 
+void look_and_say_run_lengths() {
+    std::string digits = "111221";
+    std::vector<int> runs;
+    std::string symbols;
+    for (std::size_t i = 0; i < digits.size();) {
+        std::size_t j = i;
+        while (j < digits.size() && digits[j] == digits[i]) ++j;
+        runs.push_back(static_cast<int>(j - i));
+        symbols.push_back(digits[i]);
+        i = j;
+    }
+    int total = 0;
+    for (int r : runs) total += r;
+    (void)total;
+    (void)symbols;
+}
+
+void reverse_only_letters() {
+    std::string s = "a-bC-dEf-ghIj";
+    auto is_letter = [](char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); };
+    std::size_t left = 0, right = s.size();
+    while (left < right) {
+        --right;
+        while (left < right && !is_letter(s[left])) ++left;
+        while (left < right && !is_letter(s[right])) { if (right == 0) break; --right; }
+        if (left < right) std::swap(s[left++], s[right]);
+    }
+    (void)s;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -194,22 +224,9 @@ int main() {
     factorial_sum();
     encode_binary_to_gray();
     insert_bit_field();
+    look_and_say_run_lengths();
+    reverse_only_letters();
     quiet_ripple();
     bright_hollow();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
-    return bright_harbor();
     return bright_harbor();
 }
