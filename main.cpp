@@ -241,6 +241,34 @@ void maximize_single_stock_trade() {
     (void)result;
 }
 
+void count_queen_attacked_squares() {
+    const int size = 8;
+    int qr = 4, qc = 3;
+    std::vector<std::string> blocked = {"........", "........", "....#...", "........", "........", "..#.....", "........", "........"};
+    int attacked = 0;
+    for (int dr = -1; dr <= 1; ++dr)
+        for (int dc = -1; dc <= 1; ++dc) {
+            if (dr == 0 && dc == 0) continue;
+            int r = qr + dr, c = qc + dc;
+            while (r >= 0 && c >= 0 && r < size && c < size && blocked[r][c] != '#') {
+                attacked++;
+                r += dr;
+                c += dc;
+            }
+        }
+    int result = attacked;
+    (void)result;
+}
+
+void compute_l2_norm() {
+    double vec[4] = {3.0, -4.0, 12.0, 5.0};
+    double sum_sq = 0.0;
+    for (double v : vec) sum_sq += v * v;
+    double norm = sum_sq;
+    for (int i = 0; i < 40; ++i) norm = 0.5 * (norm + sum_sq / norm);
+    (void)norm;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -272,6 +300,8 @@ int main() {
     look_and_say_run_lengths();
     compute_stirling_first_kind();
     maximize_single_stock_trade();
+    count_queen_attacked_squares();
+    compute_l2_norm();
     quiet_ripple();
     bright_hollow();
     return bright_harbor();
