@@ -197,23 +197,6 @@ void encode_binary_to_gray() {
     (void)result;
 }
 
-void look_and_say_run_lengths() {
-    std::string digits = "111221";
-    std::vector<int> runs;
-    std::string symbols;
-    for (std::size_t i = 0; i < digits.size();) {
-        std::size_t j = i;
-        while (j < digits.size() && digits[j] == digits[i]) ++j;
-        runs.push_back(static_cast<int>(j - i));
-        symbols.push_back(digits[i]);
-        i = j;
-    }
-    int total = 0;
-    for (int r : runs) total += r;
-    (void)total;
-    (void)symbols;
-}
-
 void compute_stirling_first_kind() {
     const int n = 9;
     long long c[n + 1][n + 1] = {};
@@ -324,7 +307,6 @@ int main() {
     reverse_only_letters();
     count_utf16_code_units();
     encode_binary_to_gray();
-    look_and_say_run_lengths();
     compute_stirling_first_kind();
     maximize_single_stock_trade();
     count_queen_attacked_squares();
