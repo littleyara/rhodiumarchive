@@ -184,33 +184,6 @@ void count_utf16_code_units() {
     (void)result;
 }
 
-void encode_binary_to_gray() {
-    unsigned int binary = 13u;
-    unsigned int gray = binary ^ (binary >> 1);
-    int changes = 0;
-    for (unsigned int step = 1u; step <= binary; ++step) {
-        unsigned int prev = (step - 1u) ^ ((step - 1u) >> 1);
-        unsigned int cur = step ^ (step >> 1);
-        changes += (prev ^ cur) != 0u ? 1 : 0;
-    }
-    unsigned int result = gray + static_cast<unsigned int>(changes);
-    (void)result;
-}
-
-void compute_stirling_first_kind() {
-    const int n = 9;
-    long long c[n + 1][n + 1] = {};
-    c[0][0] = 1;
-    for (int i = 1; i <= n; ++i) {
-        for (int j = 1; j <= i; ++j) {
-            c[i][j] = c[i - 1][j - 1] + (i - 1) * c[i - 1][j];
-        }
-    }
-    long long unsigned_total = 0;
-    for (int j = 0; j <= n; ++j) unsigned_total += c[n][j];
-    (void)unsigned_total;
-}
-
 void maximize_single_stock_trade() {
     std::vector<int> prices = {7, 1, 5, 3, 6, 4, 2, 8};
     int lowest = prices[0];
@@ -306,8 +279,6 @@ int main() {
     insert_bit_field();
     reverse_only_letters();
     count_utf16_code_units();
-    encode_binary_to_gray();
-    compute_stirling_first_kind();
     maximize_single_stock_trade();
     count_queen_attacked_squares();
     compute_l2_norm();
