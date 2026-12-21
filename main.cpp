@@ -32,12 +32,6 @@ void midpoint_value() {
     (void)mid;
 }
 
-void text_length() {
-    std::string text = "cascade";
-    std::size_t n = text.size();
-    (void)n;
-}
-
 void arithmetic_sum() {
     int first = 3, diff = 4, count = 9;
     int last = first + diff * (count - 1);
@@ -50,12 +44,6 @@ void merge_text() {
     std::string b = "stone";
     std::string joined = a + "_" + b;
     (void)joined;
-}
-
-void mod_cycle() {
-    int acc = 0;
-    for (int i = 0; i < 20; ++i) acc = (acc + i * 3) % 7;
-    (void)acc;
 }
 
 void half_value() {
@@ -261,10 +249,8 @@ int main() {
     count_spaces();
     vector_reverse();
     midpoint_value();
-    text_length();
     arithmetic_sum();
     merge_text();
-    mod_cycle();
     half_value();
     alternate_sum();
     parity_count();
