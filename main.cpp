@@ -269,6 +269,33 @@ void compute_l2_norm() {
     (void)norm;
 }
 
+void generate_thue_morse_sequence() {
+    std::string seq = "0";
+    while (seq.size() < 128) {
+        std::string inverted;
+        for (char c : seq) inverted += (c == '0') ? '1' : '0';
+        seq += inverted;
+    }
+    int runs = 1;
+    for (std::size_t i = 1; i < seq.size(); ++i) runs += (seq[i] != seq[i - 1]);
+    (void)runs;
+}
+
+void measure_prime_gap() {
+    int start = 1000;
+    auto prime = [](int x) {
+        if (x < 2) return false;
+        for (int d = 2; d * d <= x; ++d) if (x % d == 0) return false;
+        return true;
+    };
+    int first = start;
+    while (!prime(first)) ++first;
+    int second = first + 1;
+    while (!prime(second)) ++second;
+    int gap = second - first;
+    (void)gap;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -302,6 +329,8 @@ int main() {
     maximize_single_stock_trade();
     count_queen_attacked_squares();
     compute_l2_norm();
+    generate_thue_morse_sequence();
+    measure_prime_gap();
     quiet_ripple();
     bright_hollow();
     return bright_harbor();
