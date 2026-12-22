@@ -81,12 +81,6 @@ void fibonacci_sum() {
     (void)acc;
 }
 
-void absolute_diff() {
-    int a = 41, b = 90;
-    int diff = (a > b) ? (a - b) : (b - a);
-    (void)diff;
-}
-
 void center_digit() {
     int n = 98765;
     int digits = 0;
@@ -242,7 +236,6 @@ int main() {
     parity_count();
     count_zeros();
     fibonacci_sum();
-    absolute_diff();
     center_digit();
     geometric_sum();
     count_multiples();
