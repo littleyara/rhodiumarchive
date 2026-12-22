@@ -32,13 +32,6 @@ void midpoint_value() {
     (void)mid;
 }
 
-void arithmetic_sum() {
-    int first = 3, diff = 4, count = 9;
-    int last = first + diff * (count - 1);
-    int total = (first + last) * count / 2;
-    (void)total;
-}
-
 void merge_text() {
     std::string a = "quiet";
     std::string b = "stone";
@@ -117,12 +110,6 @@ void count_multiples() {
         if (i % 7 == 0) count += 1;
     }
     (void)count;
-}
-
-void double_value() {
-    int x = 21;
-    int doubled = x * 2;
-    (void)doubled;
 }
 
 void factorial_sum() {
@@ -249,7 +236,6 @@ int main() {
     count_spaces();
     vector_reverse();
     midpoint_value();
-    arithmetic_sum();
     merge_text();
     half_value();
     alternate_sum();
@@ -260,7 +246,6 @@ int main() {
     center_digit();
     geometric_sum();
     count_multiples();
-    double_value();
     factorial_sum();
     insert_bit_field();
     reverse_only_letters();
