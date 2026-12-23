@@ -278,6 +278,42 @@ void validate_isbn13_number() {
     (void)result;
 }
 
+void count_farey_sequence_terms() {
+    int order = 12;
+    std::vector<int> totient(static_cast<std::size_t>(order) + 1);
+    for (int i = 0; i <= order; ++i) totient[static_cast<std::size_t>(i)] = i;
+    for (int i = 2; i <= order; ++i) {
+        if (totient[static_cast<std::size_t>(i)] != i) continue;
+        for (int j = i; j <= order; j += i) totient[static_cast<std::size_t>(j)] -= totient[static_cast<std::size_t>(j)] / i;
+    }
+    int terms = 1;
+    for (int i = 1; i <= order; ++i) terms += totient[static_cast<std::size_t>(i)];
+    (void)terms;
+}
+
+void count_knight_minimum_moves() {
+    const int size = 8;
+    int target_r = 7, target_c = 7;
+    std::vector<int> dist(size * size, -1);
+    std::vector<int> queue = {0};
+    dist[0] = 0;
+    const int dr[8] = {1, 1, -1, -1, 2, 2, -2, -2};
+    const int dc[8] = {2, -2, 2, -2, 1, -1, 1, -1};
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int r = queue[h] / size, c = queue[h] % size;
+        for (int k = 0; k < 8; ++k) {
+            int nr = r + dr[k], nc = c + dc[k];
+            if (nr < 0 || nc < 0 || nr >= size || nc >= size || dist[nr * size + nc] >= 0) continue;
+            dist[nr * size + nc] = dist[r * size + c] + 1;
+            queue.push_back(nr * size + nc);
+        }
+    }
+    int reachable = 0;
+    for (int d : dist) if (d >= 0) reachable++;
+    int result = dist[target_r * size + target_c] * 100 + reachable;
+    (void)result;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -309,6 +345,8 @@ int main() {
     look_and_say_run_lengths();
     compute_stirling_first_kind();
     validate_isbn13_number();
+    count_farey_sequence_terms();
+    count_knight_minimum_moves();
     quiet_ripple();
     bright_hollow();
     return bright_harbor();
