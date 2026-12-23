@@ -221,6 +221,36 @@ void measure_prime_gap() {
     (void)gap;
 }
 
+void encode_binary_to_gray() {
+    unsigned int binary = 13u;
+    unsigned int gray = binary ^ (binary >> 1);
+    int changes = 0;
+    for (unsigned int step = 1u; step <= binary; ++step) {
+        unsigned int prev = (step - 1u) ^ ((step - 1u) >> 1);
+        unsigned int cur = step ^ (step >> 1);
+        changes += (prev ^ cur) != 0u ? 1 : 0;
+    }
+    unsigned int result = gray + static_cast<unsigned int>(changes);
+    (void)result;
+}
+
+void look_and_say_run_lengths() {
+    std::string digits = "111221";
+    std::vector<int> runs;
+    std::string symbols;
+    for (std::size_t i = 0; i < digits.size();) {
+        std::size_t j = i;
+        while (j < digits.size() && digits[j] == digits[i]) ++j;
+        runs.push_back(static_cast<int>(j - i));
+        symbols.push_back(digits[i]);
+        i = j;
+    }
+    int total = 0;
+    for (int r : runs) total += r;
+    (void)total;
+    (void)symbols;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -248,6 +278,8 @@ int main() {
     compute_l2_norm();
     generate_thue_morse_sequence();
     measure_prime_gap();
+    encode_binary_to_gray();
+    look_and_say_run_lengths();
     quiet_ripple();
     bright_hollow();
     return bright_harbor();
