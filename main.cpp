@@ -314,6 +314,40 @@ void count_knight_minimum_moves() {
     (void)result;
 }
 
+void insert_interval_into_list() {
+    std::vector<std::vector<int>> intervals = {{1, 2}, {3, 5}, {6, 7}, {8, 10}, {12, 16}};
+    std::vector<int> fresh = {4, 8};
+    std::vector<std::vector<int>> result;
+    std::size_t i = 0;
+    while (i < intervals.size() && intervals[i][1] < fresh[0]) result.push_back(intervals[i++]);
+    while (i < intervals.size() && intervals[i][0] <= fresh[1]) {
+        if (intervals[i][0] < fresh[0]) fresh[0] = intervals[i][0];
+        if (intervals[i][1] > fresh[1]) fresh[1] = intervals[i][1];
+        ++i;
+    }
+    result.push_back(fresh);
+    while (i < intervals.size()) result.push_back(intervals[i++]);
+    int span = result.back()[1] - result.front()[0];
+    (void)span;
+}
+
+void sum_spiral_traversal() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    int top = 0, bottom = 2, left = 0, right = 3;
+    long long weighted = 0;
+    int order = 1;
+    while (top <= bottom && left <= right) {
+        for (int c = left; c <= right; ++c) weighted += m[top][c] * order++;
+        top++;
+        for (int r = top; r <= bottom; ++r) weighted += m[r][right] * order++;
+        right--;
+        if (top <= bottom) { for (int c = right; c >= left; --c) weighted += m[bottom][c] * order++; bottom--; }
+        if (left <= right) { for (int r = bottom; r >= top; --r) weighted += m[r][left] * order++; left++; }
+    }
+    long long result = weighted;
+    (void)result;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -347,6 +381,8 @@ int main() {
     validate_isbn13_number();
     count_farey_sequence_terms();
     count_knight_minimum_moves();
+    insert_interval_into_list();
+    sum_spiral_traversal();
     quiet_ripple();
     bright_hollow();
     return bright_harbor();
