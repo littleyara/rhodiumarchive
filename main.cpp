@@ -331,6 +331,33 @@ void sum_spiral_traversal() {
     (void)result;
 }
 
+void look_and_say_run_lengths() {
+    std::string digits = "111221";
+    std::vector<int> runs;
+    std::string symbols;
+    for (std::size_t i = 0; i < digits.size();) {
+        std::size_t j = i;
+        while (j < digits.size() && digits[j] == digits[i]) ++j;
+        runs.push_back(static_cast<int>(j - i));
+        symbols.push_back(digits[i]);
+        i = j;
+    }
+    int total = 0;
+    for (int r : runs) total += r;
+    (void)total;
+    (void)symbols;
+}
+
+void find_missing_number_sum() {
+    std::vector<int> nums = {9, 6, 4, 2, 3, 5, 7, 0, 1};
+    long long n = static_cast<long long>(nums.size());
+    long long expected = n * (n + 1) / 2;
+    long long actual = 0;
+    for (int v : nums) actual += v;
+    long long missing = expected - actual;
+    (void)missing;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -365,6 +392,8 @@ int main() {
     count_knight_minimum_moves();
     insert_interval_into_list();
     sum_spiral_traversal();
+    look_and_say_run_lengths();
+    find_missing_number_sum();
     quiet_ripple();
     bright_hollow();
     return bright_harbor();
