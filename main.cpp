@@ -358,6 +358,38 @@ void find_missing_number_sum() {
     (void)missing;
 }
 
+void count_matrix_fixed_pattern_matches() {
+    std::vector<std::string> big = {"abcabc", "bcabca", "cabcab", "abcabc"};
+    std::vector<std::string> pattern = {"bc", "ca"};
+    int matches = 0;
+    for (std::size_t r = 0; r + pattern.size() <= big.size(); ++r)
+        for (std::size_t c = 0; c + pattern[0].size() <= big[0].size(); ++c) {
+            bool same = true;
+            for (std::size_t pr = 0; pr < pattern.size() && same; ++pr)
+                for (std::size_t pc = 0; pc < pattern[pr].size(); ++pc)
+                    if (big[r + pr][c + pc] != pattern[pr][pc]) { same = false; break; }
+            if (same) matches++;
+        }
+    int result = matches;
+    (void)result;
+}
+
+void interleave_morton_3d() {
+    unsigned int x = 3u, y = 5u, z = 6u;
+    unsigned int code = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        code |= ((x >> bit) & 1u) << (3u * bit);
+        code |= ((y >> bit) & 1u) << (3u * bit + 1u);
+        code |= ((z >> bit) & 1u) << (3u * bit + 2u);
+    }
+    unsigned int recovered_z = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        recovered_z |= ((code >> (3u * bit + 2u)) & 1u) << bit;
+    }
+    unsigned int result = code + (recovered_z == z ? 1u : 0u);
+    (void)result;
+}
+
 extern "C" int bright_harbor();
 extern "C" void quiet_ripple();
 extern "C" void bright_hollow();
@@ -394,6 +426,8 @@ int main() {
     sum_spiral_traversal();
     look_and_say_run_lengths();
     find_missing_number_sum();
+    count_matrix_fixed_pattern_matches();
+    interleave_morton_3d();
     quiet_ripple();
     bright_hollow();
     return bright_harbor();
