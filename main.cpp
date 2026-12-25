@@ -248,19 +248,6 @@ void compute_stirling_first_kind() {
     (void)unsigned_total;
 }
 
-void validate_isbn13_number() {
-    std::string isbn = "9780306406157";
-    int sum = 0;
-    for (std::size_t i = 0; i < isbn.size() && i < 12; ++i) {
-        int digit = isbn[i] - '0';
-        sum += (i % 2 == 0) ? digit : digit * 3;
-    }
-    int expected = (10 - sum % 10) % 10;
-    int actual = isbn.size() == 13 ? isbn[12] - '0' : -1;
-    int result = expected == actual ? 1 : 0;
-    (void)result;
-}
-
 void count_farey_sequence_terms() {
     int order = 12;
     std::vector<int> totient(static_cast<std::size_t>(order) + 1);
@@ -331,16 +318,6 @@ void sum_spiral_traversal() {
     (void)result;
 }
 
-void find_missing_number_sum() {
-    std::vector<int> nums = {9, 6, 4, 2, 3, 5, 7, 0, 1};
-    long long n = static_cast<long long>(nums.size());
-    long long expected = n * (n + 1) / 2;
-    long long actual = 0;
-    for (int v : nums) actual += v;
-    long long missing = expected - actual;
-    (void)missing;
-}
-
 void count_matrix_fixed_pattern_matches() {
     std::vector<std::string> big = {"abcabc", "bcabca", "cabcab", "abcabc"};
     std::vector<std::string> pattern = {"bc", "ca"};
@@ -402,12 +379,10 @@ int main() {
     measure_prime_gap();
     encode_binary_to_gray();
     compute_stirling_first_kind();
-    validate_isbn13_number();
     count_farey_sequence_terms();
     count_knight_minimum_moves();
     insert_interval_into_list();
     sum_spiral_traversal();
-    find_missing_number_sum();
     count_matrix_fixed_pattern_matches();
     interleave_morton_3d();
     quiet_ripple();
