@@ -350,23 +350,6 @@ void interleave_morton_3d() {
     (void)result;
 }
 
-void look_and_say_run_lengths() {
-    std::string digits = "111221";
-    std::vector<int> runs;
-    std::string symbols;
-    for (std::size_t i = 0; i < digits.size();) {
-        std::size_t j = i;
-        while (j < digits.size() && digits[j] == digits[i]) ++j;
-        runs.push_back(static_cast<int>(j - i));
-        symbols.push_back(digits[i]);
-        i = j;
-    }
-    int total = 0;
-    for (int r : runs) total += r;
-    (void)total;
-    (void)symbols;
-}
-
 void validate_isbn13_number() {
     std::string isbn = "9780306406157";
     int sum = 0;
@@ -415,7 +398,6 @@ int main() {
     sum_spiral_traversal();
     count_matrix_fixed_pattern_matches();
     interleave_morton_3d();
-    look_and_say_run_lengths();
     validate_isbn13_number();
     quiet_ripple();
     bright_hollow();
